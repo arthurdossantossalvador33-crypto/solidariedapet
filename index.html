@@ -1,1 +1,448 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patas Solidárias | Apoio e proteção animal</title>
+  <meta name="description" content="Projeto independente de apoio e proteção animal. Contribua via Pix: 50% vão para proteção animal e 50% para remuneração e administração do projeto.">
+  <meta name="theme-color" content="#0b0a08">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Patas Solidárias">
+  <meta property="og:description" content="Juntos, podemos transformar vidas.">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00IC00IDMyIDMyIj48cmVjdCB4PSItNCIgeT0iLTQiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjciIGZpbGw9IiMwYjBhMDgiLz48ZyBjb2xvcj0iI2Q0YWYzNyI+PGcgZmlsbD0iY3VycmVudENvbG9yIj48ZWxsaXBzZSBjeD0iMTIiIGN5PSIxNi41IiByeD0iNS41IiByeT0iNC41Ii8+PGVsbGlwc2UgY3g9IjQuNSIgY3k9IjExIiByeD0iMi40IiByeT0iMyIvPjxlbGxpcHNlIGN4PSI5IiBjeT0iNiIgcng9IjIuNCIgcnk9IjMiLz48ZWxsaXBzZSBjeD0iMTUiIGN5PSI2IiByeD0iMi40IiByeT0iMyIvPjxlbGxpcHNlIGN4PSIxOS41IiBjeT0iMTEiIHJ4PSIyLjQiIHJ5PSIzIi8+PC9nPjwvZz48L3N2Zz4=" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700&display=swap">
+  <style>
+/* ===== Base ===== */
+:root{
+  --preto:#0b0a08; --carvao:#14120f; --borda:#2d2818;
+  --ouro:#d4af37; --ouro-claro:#f0d77a; --branco:#fff; --creme:#d9d4c5;
+  --titulo:'Fraunces',Georgia,serif; --texto:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--preto);color:var(--creme);font:400 1.02rem/1.7 var(--texto)}
+h1,h2,h3{font-family:var(--titulo);color:var(--branco);line-height:1.15;margin:0 0 .6em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6vw,4.1rem);font-weight:600}
+h1 em{font-style:normal;color:var(--ouro)}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:500}
+h3{font-size:1.2rem}
+p{margin:0 0 1em;max-width:62ch}
+a{color:var(--ouro-claro)}
+img,svg{max-width:100%}
+.caixa{width:min(1120px,100%);margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:clamp(56px,8vw,104px)}
+.faixa{background:var(--carvao);border-block:1px solid var(--borda)}
+.duas{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.duas>*{min-width:0}
+.invertida{grid-template-columns:.8fr 1.2fr}
+a:focus-visible,button:focus-visible,code:focus-visible{outline:3px solid var(--ouro-claro);outline-offset:3px}
+.pular{position:absolute;left:-999px}
+.pular:focus{left:12px;top:12px;z-index:20;background:var(--preto);padding:8px 14px}
 
+/* ===== Topo ===== */
+.topo{position:sticky;top:0;z-index:10;background:rgba(11,10,8,.94);border-bottom:1px solid var(--borda)}
+.topo-linha{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:68px;gap:8px}
+.marca{display:inline-flex;align-items:center;gap:10px;font:600 1.3rem var(--titulo);color:var(--branco);text-decoration:none;margin:0}
+.paw{width:26px;height:26px;color:var(--ouro);flex:none}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--creme);text-decoration:none;font-size:.95rem;font-weight:600}
+nav a:hover{color:var(--ouro)}
+.menu-btn{display:none;background:none;border:1px solid var(--ouro);color:var(--ouro);border-radius:999px;padding:6px 16px;font:700 .9rem var(--texto);cursor:pointer}
+
+/* ===== Botões ===== */
+.botao{display:inline-block;background:var(--ouro);color:var(--preto);border:0;border-radius:999px;padding:15px 34px;font:700 1rem var(--texto);letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.botao:hover{background:var(--ouro-claro);transform:translateY(-2px);box-shadow:0 10px 26px rgba(212,175,55,.25)}
+.botao.grande{width:100%;padding:19px;font-size:1.1rem}
+
+/* ===== Seções ===== */
+.hero{background:radial-gradient(900px 500px at 80% 30%,rgba(212,175,55,.13),transparent 70%)}
+.selo{color:var(--ouro);font-weight:700;font-size:.92rem}
+.sub{font-size:1.18rem;margin-bottom:1.8em}
+.nota{font-size:.86rem;color:#aaa390;margin-top:1.2em}
+.arte{display:flex;justify-content:center}
+.arte svg{width:100%;max-width:470px;height:auto}
+.arte.pequena svg{max-width:300px}
+.heart{animation:pulsar 2.4s ease-in-out infinite;transform-origin:231px 38px}
+@keyframes pulsar{50%{transform:scale(1.14)}}
+.destaque{color:var(--ouro-claro);font:500 1.25rem/1.5 var(--titulo)}
+.intro{margin-bottom:2em}
+
+.etapas{list-style:none;margin:2em 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.etapas li{background:var(--preto);border:1px solid var(--borda);border-radius:18px;padding:28px;transition:border-color .25s,transform .25s}
+.etapas li:hover{border-color:var(--ouro);transform:translateY(-4px)}
+.num{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid var(--ouro);color:var(--ouro);font:600 1.5rem var(--titulo);margin-bottom:18px}
+.etapas p{margin:0;color:var(--branco)}
+
+/* ===== Pix ===== */
+.pix{border:1px solid var(--ouro);border-radius:26px;padding:clamp(20px,5vw,52px);background:linear-gradient(160deg,#1a1710,var(--preto) 70%)}
+.aviso{max-width:none;border:1px solid var(--borda);background:var(--preto);border-radius:12px;padding:14px 18px;color:var(--branco)}
+.aviso strong{color:var(--ouro)}
+.pix-grade{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:start;margin-top:28px}
+.pix-grade>*{min-width:0}
+figure{margin:0;text-align:center}
+figure img{width:220px;height:auto;border-radius:14px;background:#fff}
+figcaption{font-size:.84rem;margin-top:8px;max-width:220px}
+.rotulo{font-weight:700;color:var(--branco);margin-bottom:.4em}
+code{display:block;word-break:break-all;user-select:all;background:var(--preto);border:1px dashed var(--ouro);border-radius:12px;padding:16px;margin-bottom:16px;font:.9rem/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--creme)}
+#retorno{min-height:1.7em;margin:12px 0 0;text-align:center;max-width:none;font-weight:700;color:var(--ouro-claro)}
+
+/* ===== Transparência ===== */
+.divisao{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:999px;overflow:hidden;font:600 1.6rem var(--titulo);text-align:center;margin-bottom:24px}
+.divisao div{padding:14px 0}
+.protecao{background:var(--ouro);color:var(--preto)}
+.adm{background:var(--branco);color:var(--preto)}
+.legendas{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:12px}
+
+/* ===== Prestação de contas ===== */
+.totais{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.totais div{border:1px solid var(--ouro);border-radius:16px;padding:22px}
+.totais span{display:block;font-size:.9rem}
+.totais strong{display:block;font:600 2rem var(--titulo);color:var(--ouro);font-variant-numeric:tabular-nums}
+.registros{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.registros article{background:var(--carvao);border:1px solid var(--borda);border-radius:16px;padding:24px;min-width:0}
+.registros ul{list-style:none;margin:0;padding:0;max-height:320px;overflow:auto}
+.registros li{padding:10px 0;border-top:1px solid var(--borda);overflow-wrap:anywhere}
+.vazio{color:#aaa390}
+
+/* ===== Chamada e rodapé ===== */
+.chamada{background:var(--carvao);border-top:1px solid var(--borda)}
+.chamada .duas{grid-template-columns:auto auto;justify-content:center}
+.chamada .arte svg{width:180px}
+footer{border-top:1px solid var(--ouro);padding-block:44px calc(44px + env(safe-area-inset-bottom,0px));text-align:center}
+footer p{margin-inline:auto}
+.lema{font:500 1.2rem var(--titulo);color:var(--ouro)}
+
+/* ===== Animações ===== */
+.js .revelar{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.js .revelar.visivel{opacity:1;transform:none}
+
+/* ===== Telas menores ===== */
+@media (max-width:900px){
+  .duas,.invertida,.etapas,.totais,.registros{grid-template-columns:1fr}
+  .hero .arte{order:-1}
+  .hero .arte svg{max-width:360px}
+  .pix-grade{grid-template-columns:1fr;justify-items:center}
+  .pix-codigo{width:100%}
+  .menu-btn{display:none}
+  .js .menu-btn{display:block}
+  .js nav{display:none;width:100%;flex-direction:column;gap:4px;padding-bottom:16px}
+  .js nav.aberto{display:flex}
+  nav a{padding:6px 0}
+  .chamada .duas{grid-template-columns:1fr;justify-items:center;text-align:center}
+}
+@media (max-width:560px){ .legendas{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+  .js .revelar{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="caixa topo-linha">
+    <a class="marca" href="#inicio"><svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="12" cy="16.5" rx="5.5" ry="4.5"/><ellipse cx="4.5" cy="11" rx="2.4" ry="3"/><ellipse cx="9" cy="6" rx="2.4" ry="3"/><ellipse cx="15" cy="6" rx="2.4" ry="3"/><ellipse cx="19.5" cy="11" rx="2.4" ry="3"/></g></svg><span>Patas Solidárias</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Principal">
+      <a href="#missao">Missão</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#doar">Doar</a>
+      <a href="#transparencia">Transparência</a>
+      <a href="#prestacao">Prestação de contas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section id="inicio" class="hero">
+    <div class="caixa duas">
+      <div>
+        <p class="selo">Projeto independente de apoio e proteção animal</p>
+        <h1>Juntos, podemos <em>transformar vidas.</em></h1>
+        <p class="sub">Cada contribuição representa uma oportunidade de oferecer alimento, cuidado e esperança para animais que precisam de ajuda.</p>
+        <a class="botao" href="#doar">QUERO AJUDAR</a>
+        <p class="nota">De cada contribuição, 50% vão para proteção animal e 50% para remuneração e administração do projeto. <a href="#transparencia">Entenda a divisão</a></p>
+      </div>
+      <div class="arte"><svg viewBox="0 0 420 300" role="img" aria-label="Ilustração de um cachorro e um gato sentados lado a lado" xmlns="http://www.w3.org/2000/svg"><circle cx="215" cy="142" r="130" fill="none" stroke="#d4af37" stroke-opacity=".35"/><circle cx="215" cy="142" r="108" fill="#d4af37" fill-opacity=".07"/><path d="M30 262h360" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/><g transform="translate(40 30) scale(1)">
+<path d="M62 232c-4-62 16-106 58-112s82 30 88 112z" fill="#1c1a16" stroke="#d4af37" stroke-width="3"/>
+<path d="M200 214c30-2 42-22 38-46" fill="none" stroke="#d4af37" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="122" cy="92" rx="56" ry="54" fill="#d4af37"/>
+<path d="M78 56C46 52 30 92 40 128c5 17 26 14 32-4 7-22 10-44 22-58z" fill="#9c7c22"/>
+<path d="M166 56c32-4 48 36 38 72-5 17-26 14-32-4-7-22-10-44-22-58z" fill="#9c7c22"/>
+<ellipse cx="122" cy="115" rx="34" ry="27" fill="#f7f1df"/>
+<circle cx="100" cy="85" r="7" fill="#0b0a08"/><circle cx="144" cy="85" r="7" fill="#0b0a08"/><circle cx="102" cy="83" r="2.2" fill="#fff"/><circle cx="146" cy="83" r="2.2" fill="#fff"/>
+<ellipse cx="122" cy="105" rx="12" ry="9" fill="#0b0a08"/>
+<path d="M122 113v11m-14-1q7 9 14 1q7 8 14-1" fill="none" stroke="#0b0a08" stroke-width="3" stroke-linecap="round"/>
+<path d="M82 147q40 22 80 0" fill="none" stroke="#f7f1df" stroke-width="7" stroke-linecap="round"/><circle cx="122" cy="166" r="9" fill="#d4af37"/>
+<path d="M98 232v-36m48 36v-36" stroke="#d4af37" stroke-width="3" stroke-linecap="round"/></g><g transform="translate(232 58) scale(0.88)">
+<path d="M46 232c-6-56 14-98 49-98s58 42 52 98z" fill="#f7f1df"/>
+<path d="M140 224c44 6 54-36 30-52" fill="none" stroke="#f7f1df" stroke-width="12" stroke-linecap="round"/>
+<path d="M50 74L48 22l36 26q11-3 22 0l36-26-2 52q10 14 8 32c-4 30-28 44-53 44s-49-14-53-44q-2-18 8-32z" fill="#f7f1df"/>
+<path d="M56 36l3 24 15-11zm78 0l-3 24-15-11z" fill="#d4af37"/>
+<ellipse cx="74" cy="93" rx="8" ry="11" fill="#d4af37"/><ellipse cx="116" cy="93" rx="8" ry="11" fill="#d4af37"/>
+<ellipse cx="74" cy="93" rx="2.6" ry="9" fill="#0b0a08"/><ellipse cx="116" cy="93" rx="2.6" ry="9" fill="#0b0a08"/>
+<path d="M89 111h12l-6 7z" fill="#9c7c22"/><path d="M95 118q-5 10-13 5m13-5q5 10 13 5" fill="none" stroke="#3a3426" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M64 112l-34-5m34 14l-32 6m94-15l34-5m-34 14l32 6" stroke="#a89f88" stroke-width="2" stroke-linecap="round"/>
+<path d="M76 232v-34m38 34v-34" stroke="#c9c0a6" stroke-width="3" stroke-linecap="round"/></g><path class="heart" d="M231 58c-16-12-24-20-24-29a12 12 0 0 1 24-5a12 12 0 0 1 24 5c0 9-8 17-24 29z" fill="#d4af37"/></svg></div>
+    </div>
+  </section>
+
+  <section id="missao">
+    <div class="caixa duas invertida revelar">
+      <div class="arte pequena"><svg viewBox="20 20 240 220" role="img" aria-label="Ilustração de um cachorro" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0 0) scale(1)">
+<path d="M62 232c-4-62 16-106 58-112s82 30 88 112z" fill="#1c1a16" stroke="#d4af37" stroke-width="3"/>
+<path d="M200 214c30-2 42-22 38-46" fill="none" stroke="#d4af37" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="122" cy="92" rx="56" ry="54" fill="#d4af37"/>
+<path d="M78 56C46 52 30 92 40 128c5 17 26 14 32-4 7-22 10-44 22-58z" fill="#9c7c22"/>
+<path d="M166 56c32-4 48 36 38 72-5 17-26 14-32-4-7-22-10-44-22-58z" fill="#9c7c22"/>
+<ellipse cx="122" cy="115" rx="34" ry="27" fill="#f7f1df"/>
+<circle cx="100" cy="85" r="7" fill="#0b0a08"/><circle cx="144" cy="85" r="7" fill="#0b0a08"/><circle cx="102" cy="83" r="2.2" fill="#fff"/><circle cx="146" cy="83" r="2.2" fill="#fff"/>
+<ellipse cx="122" cy="105" rx="12" ry="9" fill="#0b0a08"/>
+<path d="M122 113v11m-14-1q7 9 14 1q7 8 14-1" fill="none" stroke="#0b0a08" stroke-width="3" stroke-linecap="round"/>
+<path d="M82 147q40 22 80 0" fill="none" stroke="#f7f1df" stroke-width="7" stroke-linecap="round"/><circle cx="122" cy="166" r="9" fill="#d4af37"/>
+<path d="M98 232v-36m48 36v-36" stroke="#d4af37" stroke-width="3" stroke-linecap="round"/></g></svg></div>
+      <div>
+        <h2>Nossa missão</h2>
+        <p>O Patas Solidárias nasceu com o objetivo de conectar pessoas dispostas a ajudar animais em situação de vulnerabilidade com instituições, abrigos e protetores independentes que precisam de apoio.</p>
+        <p>Nosso trabalho é identificar necessidades, organizar contribuições e direcionar recursos para iniciativas de proteção animal.</p>
+        <p class="destaque">Acreditamos que pequenas contribuições, quando reunidas, podem fazer uma grande diferença.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona" class="faixa">
+    <div class="caixa">
+      <h2 class="revelar">Como funciona</h2>
+      <ol class="etapas">
+        <li class="revelar"><span class="num">1</span><p>Pessoas contribuem voluntariamente.</p></li>
+        <li class="revelar"><span class="num">2</span><p>O projeto identifica instituições e protetores que precisam de ajuda.</p></li>
+        <li class="revelar"><span class="num">3</span><p>Os recursos são destinados às iniciativas selecionadas, com registro e prestação de contas.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="doar">
+    <div class="caixa">
+      <div class="pix revelar">
+        <h2>Faça sua contribuição via Pix</h2>
+        <p>Qualquer contribuição é bem-vinda. Sua participação ajuda a fortalecer iniciativas de proteção animal.</p>
+        <p class="aviso"><strong>Antes de contribuir:</strong> 50% do valor é destinado às ações de proteção animal e 50% à remuneração e administração do projeto.</p>
+        <div class="pix-grade">
+          <figure>
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NyA1NyIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmZmIi8+PHBhdGggZmlsbD0iIzAwMCIgZD0iTTQgNGgxdjFoLTF6TTUgNGgxdjFoLTF6TTYgNGgxdjFoLTF6TTcgNGgxdjFoLTF6TTggNGgxdjFoLTF6TTkgNGgxdjFoLTF6TTEwIDRoMXYxaC0xek0xMyA0aDF2MWgtMXpNMTQgNGgxdjFoLTF6TTE4IDRoMXYxaC0xek0yMSA0aDF2MWgtMXpNMjYgNGgxdjFoLTF6TTI3IDRoMXYxaC0xek0yOCA0aDF2MWgtMXpNMjkgNGgxdjFoLTF6TTMwIDRoMXYxaC0xek0zMSA0aDF2MWgtMXpNMzMgNGgxdjFoLTF6TTM0IDRoMXYxaC0xek0zNSA0aDF2MWgtMXpNMzYgNGgxdjFoLTF6TTM4IDRoMXYxaC0xek0zOSA0aDF2MWgtMXpNNDAgNGgxdjFoLTF6TTQ0IDRoMXYxaC0xek00NiA0aDF2MWgtMXpNNDcgNGgxdjFoLTF6TTQ4IDRoMXYxaC0xek00OSA0aDF2MWgtMXpNNTAgNGgxdjFoLTF6TTUxIDRoMXYxaC0xek01MiA0aDF2MWgtMXpNNCA1aDF2MWgtMXpNMTAgNWgxdjFoLTF6TTEyIDVoMXYxaC0xek0xNSA1aDF2MWgtMXpNMTggNWgxdjFoLTF6TTE5IDVoMXYxaC0xek0yMSA1aDF2MWgtMXpNMjMgNWgxdjFoLTF6TTI2IDVoMXYxaC0xek0yOCA1aDF2MWgtMXpNMzAgNWgxdjFoLTF6TTMyIDVoMXYxaC0xek0zMyA1aDF2MWgtMXpNNDAgNWgxdjFoLTF6TTQyIDVoMXYxaC0xek00MyA1aDF2MWgtMXpNNDQgNWgxdjFoLTF6TTQ2IDVoMXYxaC0xek01MiA1aDF2MWgtMXpNNCA2aDF2MWgtMXpNNiA2aDF2MWgtMXpNNyA2aDF2MWgtMXpNOCA2aDF2MWgtMXpNMTAgNmgxdjFoLTF6TTEyIDZoMXYxaC0xek0xMyA2aDF2MWgtMXpNMTQgNmgxdjFoLTF6TTE3IDZoMXYxaC0xek0yMCA2aDF2MWgtMXpNMjIgNmgxdjFoLTF6TTIzIDZoMXYxaC0xek0yNCA2aDF2MWgtMXpNMjUgNmgxdjFoLTF6TTI3IDZoMXYxaC0xek0zNCA2aDF2MWgtMXpNMzUgNmgxdjFoLTF6TTM2IDZoMXYxaC0xek0zNyA2aDF2MWgtMXpNMzggNmgxdjFoLTF6TTM5IDZoMXYxaC0xek00MyA2aDF2MWgtMXpNNDQgNmgxdjFoLTF6TTQ2IDZoMXYxaC0xek00OCA2aDF2MWgtMXpNNDkgNmgxdjFoLTF6TTUwIDZoMXYxaC0xek01MiA2aDF2MWgtMXpNNCA3aDF2MWgtMXpNNiA3aDF2MWgtMXpNNyA3aDF2MWgtMXpNOCA3aDF2MWgtMXpNMTAgN2gxdjFoLTF6TTEyIDdoMXYxaC0xek0xMyA3aDF2MWgtMXpNMTQgN2gxdjFoLTF6TTE1IDdoMXYxaC0xek0xNiA3aDF2MWgtMXpNMTggN2gxdjFoLTF6TTE5IDdoMXYxaC0xek0yMCA3aDF2MWgtMXpNMjIgN2gxdjFoLTF6TTI0IDdoMXYxaC0xek0yNiA3aDF2MWgtMXpNMjggN2gxdjFoLTF6TTMxIDdoMXYxaC0xek0zMiA3aDF2MWgtMXpNMzYgN2gxdjFoLTF6TTM4IDdoMXYxaC0xek00MCA3aDF2MWgtMXpNNDMgN2gxdjFoLTF6TTQ2IDdoMXYxaC0xek00OCA3aDF2MWgtMXpNNDkgN2gxdjFoLTF6TTUwIDdoMXYxaC0xek01MiA3aDF2MWgtMXpNNCA4aDF2MWgtMXpNNiA4aDF2MWgtMXpNNyA4aDF2MWgtMXpNOCA4aDF2MWgtMXpNMTAgOGgxdjFoLTF6TTE2IDhoMXYxaC0xek0xNyA4aDF2MWgtMXpNMjEgOGgxdjFoLTF6TTI1IDhoMXYxaC0xek0yNiA4aDF2MWgtMXpNMjcgOGgxdjFoLTF6TTI4IDhoMXYxaC0xek0yOSA4aDF2MWgtMXpNMzAgOGgxdjFoLTF6TTMxIDhoMXYxaC0xek0zNCA4aDF2MWgtMXpNMzUgOGgxdjFoLTF6TTM3IDhoMXYxaC0xek00MCA4aDF2MWgtMXpNNDEgOGgxdjFoLTF6TTQ2IDhoMXYxaC0xek00OCA4aDF2MWgtMXpNNDkgOGgxdjFoLTF6TTUwIDhoMXYxaC0xek01MiA4aDF2MWgtMXpNNCA5aDF2MWgtMXpNMTAgOWgxdjFoLTF6TTEzIDloMXYxaC0xek0xNCA5aDF2MWgtMXpNMTUgOWgxdjFoLTF6TTE5IDloMXYxaC0xek0yMiA5aDF2MWgtMXpNMjMgOWgxdjFoLTF6TTI2IDloMXYxaC0xek0zMCA5aDF2MWgtMXpNMzIgOWgxdjFoLTF6TTM2IDloMXYxaC0xek0zNyA5aDF2MWgtMXpNMzggOWgxdjFoLTF6TTQxIDloMXYxaC0xek00MiA5aDF2MWgtMXpNNDYgOWgxdjFoLTF6TTUyIDloMXYxaC0xek00IDEwaDF2MWgtMXpNNSAxMGgxdjFoLTF6TTYgMTBoMXYxaC0xek03IDEwaDF2MWgtMXpNOCAxMGgxdjFoLTF6TTkgMTBoMXYxaC0xek0xMCAxMGgxdjFoLTF6TTEyIDEwaDF2MWgtMXpNMTQgMTBoMXYxaC0xek0xNiAxMGgxdjFoLTF6TTE4IDEwaDF2MWgtMXpNMjAgMTBoMXYxaC0xek0yMiAxMGgxdjFoLTF6TTI0IDEwaDF2MWgtMXpNMjYgMTBoMXYxaC0xek0yOCAxMGgxdjFoLTF6TTMwIDEwaDF2MWgtMXpNMzIgMTBoMXYxaC0xek0zNCAxMGgxdjFoLTF6TTM2IDEwaDF2MWgtMXpNMzggMTBoMXYxaC0xek00MCAxMGgxdjFoLTF6TTQyIDEwaDF2MWgtMXpNNDQgMTBoMXYxaC0xek00NiAxMGgxdjFoLTF6TTQ3IDEwaDF2MWgtMXpNNDggMTBoMXYxaC0xek00OSAxMGgxdjFoLTF6TTUwIDEwaDF2MWgtMXpNNTEgMTBoMXYxaC0xek01MiAxMGgxdjFoLTF6TTEyIDExaDF2MWgtMXpNMTUgMTFoMXYxaC0xek0yMyAxMWgxdjFoLTF6TTI1IDExaDF2MWgtMXpNMjYgMTFoMXYxaC0xek0zMCAxMWgxdjFoLTF6TTMxIDExaDF2MWgtMXpNMzIgMTFoMXYxaC0xek0zNSAxMWgxdjFoLTF6TTM2IDExaDF2MWgtMXpNMzggMTFoMXYxaC0xek0zOSAxMWgxdjFoLTF6TTQgMTJoMXYxaC0xek0xMCAxMmgxdjFoLTF6TTEyIDEyaDF2MWgtMXpNMTUgMTJoMXYxaC0xek0xNyAxMmgxdjFoLTF6TTE4IDEyaDF2MWgtMXpNMjEgMTJoMXYxaC0xek0yMiAxMmgxdjFoLTF6TTI2IDEyaDF2MWgtMXpNMjcgMTJoMXYxaC0xek0yOCAxMmgxdjFoLTF6TTI5IDEyaDF2MWgtMXpNMzAgMTJoMXYxaC0xek0zMSAxMmgxdjFoLTF6TTM0IDEyaDF2MWgtMXpNNDAgMTJoMXYxaC0xek00MiAxMmgxdjFoLTF6TTQzIDEyaDF2MWgtMXpNNDUgMTJoMXYxaC0xek00NiAxMmgxdjFoLTF6TTQ5IDEyaDF2MWgtMXpNNTAgMTJoMXYxaC0xek01MSAxMmgxdjFoLTF6TTQgMTNoMXYxaC0xek01IDEzaDF2MWgtMXpNNiAxM2gxdjFoLTF6TTcgMTNoMXYxaC0xek04IDEzaDF2MWgtMXpNOSAxM2gxdjFoLTF6TTEyIDEzaDF2MWgtMXpNMTMgMTNoMXYxaC0xek0xNyAxM2gxdjFoLTF6TTE4IDEzaDF2MWgtMXpNMTkgMTNoMXYxaC0xek0yMCAxM2gxdjFoLTF6TTIyIDEzaDF2MWgtMXpNMjMgMTNoMXYxaC0xek0yNCAxM2gxdjFoLTF6TTI1IDEzaDF2MWgtMXpNMjcgMTNoMXYxaC0xek0yOSAxM2gxdjFoLTF6TTMwIDEzaDF2MWgtMXpNMzEgMTNoMXYxaC0xek0zMiAxM2gxdjFoLTF6TTM0IDEzaDF2MWgtMXpNMzUgMTNoMXYxaC0xek0zNiAxM2gxdjFoLTF6TTM4IDEzaDF2MWgtMXpNNDAgMTNoMXYxaC0xek00MiAxM2gxdjFoLTF6TTQzIDEzaDF2MWgtMXpNNDQgMTNoMXYxaC0xek00NiAxM2gxdjFoLTF6TTUwIDEzaDF2MWgtMXpNNSAxNGgxdjFoLTF6TTcgMTRoMXYxaC0xek05IDE0aDF2MWgtMXpNMTAgMTRoMXYxaC0xek0xMyAxNGgxdjFoLTF6TTE1IDE0aDF2MWgtMXpNMTcgMTRoMXYxaC0xek0yMCAxNGgxdjFoLTF6TTIyIDE0aDF2MWgtMXpNMjMgMTRoMXYxaC0xek0yNCAxNGgxdjFoLTF6TTI2IDE0aDF2MWgtMXpNMjggMTRoMXYxaC0xek0zMCAxNGgxdjFoLTF6TTMzIDE0aDF2MWgtMXpNMzggMTRoMXYxaC0xek0zOSAxNGgxdjFoLTF6TTQwIDE0aDF2MWgtMXpNNDEgMTRoMXYxaC0xek00MiAxNGgxdjFoLTF6TTQ1IDE0aDF2MWgtMXpNNDkgMTRoMXYxaC0xek01MSAxNGgxdjFoLTF6TTUyIDE0aDF2MWgtMXpNNCAxNWgxdjFoLTF6TTYgMTVoMXYxaC0xek04IDE1aDF2MWgtMXpNOSAxNWgxdjFoLTF6TTExIDE1aDF2MWgtMXpNMTIgMTVoMXYxaC0xek0xMyAxNWgxdjFoLTF6TTE2IDE1aDF2MWgtMXpNMTggMTVoMXYxaC0xek0xOSAxNWgxdjFoLTF6TTIwIDE1aDF2MWgtMXpNMjEgMTVoMXYxaC0xek0yNSAxNWgxdjFoLTF6TTI4IDE1aDF2MWgtMXpNMzIgMTVoMXYxaC0xek0zNCAxNWgxdjFoLTF6TTM1IDE1aDF2MWgtMXpNMzYgMTVoMXYxaC0xek0zOSAxNWgxdjFoLTF6TTQ0IDE1aDF2MWgtMXpNNDYgMTVoMXYxaC0xek00NyAxNWgxdjFoLTF6TTQ4IDE1aDF2MWgtMXpNNTIgMTVoMXYxaC0xek00IDE2aDF2MWgtMXpNNiAxNmgxdjFoLTF6TTkgMTZoMXYxaC0xek0xMCAxNmgxdjFoLTF6TTExIDE2aDF2MWgtMXpNMTIgMTZoMXYxaC0xek0xNSAxNmgxdjFoLTF6TTE2IDE2aDF2MWgtMXpNMTcgMTZoMXYxaC0xek0xOCAxNmgxdjFoLTF6TTE5IDE2aDF2MWgtMXpNMjAgMTZoMXYxaC0xek0yMiAxNmgxdjFoLTF6TTIzIDE2aDF2MWgtMXpNMjQgMTZoMXYxaC0xek0yNiAxNmgxdjFoLTF6TTI4IDE2aDF2MWgtMXpNMjkgMTZoMXYxaC0xek0zMCAxNmgxdjFoLTF6TTMyIDE2aDF2MWgtMXpNMzMgMTZoMXYxaC0xek0zNiAxNmgxdjFoLTF6TTM3IDE2aDF2MWgtMXpNMzggMTZoMXYxaC0xek0zOSAxNmgxdjFoLTF6TTQwIDE2aDF2MWgtMXpNNDYgMTZoMXYxaC0xek00NyAxNmgxdjFoLTF6TTQ4IDE2aDF2MWgtMXpNNTEgMTZoMXYxaC0xek01MiAxNmgxdjFoLTF6TTkgMTdoMXYxaC0xek0xMSAxN2gxdjFoLTF6TTE1IDE3aDF2MWgtMXpNMTcgMTdoMXYxaC0xek0xOSAxN2gxdjFoLTF6TTIwIDE3aDF2MWgtMXpNMjEgMTdoMXYxaC0xek0yMiAxN2gxdjFoLTF6TTIzIDE3aDF2MWgtMXpNMjggMTdoMXYxaC0xek0zMiAxN2gxdjFoLTF6TTM0IDE3aDF2MWgtMXpNMzYgMTdoMXYxaC0xek0zOSAxN2gxdjFoLTF6TTQwIDE3aDF2MWgtMXpNNDYgMTdoMXYxaC0xek00OSAxN2gxdjFoLTF6TTUxIDE3aDF2MWgtMXpNNCAxOGgxdjFoLTF6TTUgMThoMXYxaC0xek04IDE4aDF2MWgtMXpNOSAxOGgxdjFoLTF6TTEwIDE4aDF2MWgtMXpNMTEgMThoMXYxaC0xek0xMiAxOGgxdjFoLTF6TTEzIDE4aDF2MWgtMXpNMTYgMThoMXYxaC0xek0xOSAxOGgxdjFoLTF6TTI0IDE4aDF2MWgtMXpNMjUgMThoMXYxaC0xek0yNyAxOGgxdjFoLTF6TTI4IDE4aDF2MWgtMXpNMjkgMThoMXYxaC0xek0zMCAxOGgxdjFoLTF6TTMyIDE4aDF2MWgtMXpNMzMgMThoMXYxaC0xek0zOCAxOGgxdjFoLTF6TTM5IDE4aDF2MWgtMXpNNDAgMThoMXYxaC0xek00MSAxOGgxdjFoLTF6TTQyIDE4aDF2MWgtMXpNNDMgMThoMXYxaC0xek00NSAxOGgxdjFoLTF6TTQ5IDE4aDF2MWgtMXpNNTAgMThoMXYxaC0xek01MiAxOGgxdjFoLTF6TTYgMTloMXYxaC0xek05IDE5aDF2MWgtMXpNMTEgMTloMXYxaC0xek0xMiAxOWgxdjFoLTF6TTE1IDE5aDF2MWgtMXpNMTYgMTloMXYxaC0xek0xOCAxOWgxdjFoLTF6TTE5IDE5aDF2MWgtMXpNMjIgMTloMXYxaC0xek0yMyAxOWgxdjFoLTF6TTI0IDE5aDF2MWgtMXpNMjYgMTloMXYxaC0xek0yNyAxOWgxdjFoLTF6TTI5IDE5aDF2MWgtMXpNMzAgMTloMXYxaC0xek0zMyAxOWgxdjFoLTF6TTM0IDE5aDF2MWgtMXpNMzUgMTloMXYxaC0xek0zOCAxOWgxdjFoLTF6TTM5IDE5aDF2MWgtMXpNNDAgMTloMXYxaC0xek00MSAxOWgxdjFoLTF6TTQyIDE5aDF2MWgtMXpNNDQgMTloMXYxaC0xek00NSAxOWgxdjFoLTF6TTQ2IDE5aDF2MWgtMXpNNDcgMTloMXYxaC0xek00OSAxOWgxdjFoLTF6TTUwIDE5aDF2MWgtMXpNNTIgMTloMXYxaC0xek00IDIwaDF2MWgtMXpNNSAyMGgxdjFoLTF6TTYgMjBoMXYxaC0xek04IDIwaDF2MWgtMXpNOSAyMGgxdjFoLTF6TTEwIDIwaDF2MWgtMXpNMTMgMjBoMXYxaC0xek0yMCAyMGgxdjFoLTF6TTIxIDIwaDF2MWgtMXpNMjMgMjBoMXYxaC0xek0yNiAyMGgxdjFoLTF6TTI4IDIwaDF2MWgtMXpNMjkgMjBoMXYxaC0xek0zMSAyMGgxdjFoLTF6TTMzIDIwaDF2MWgtMXpNMzkgMjBoMXYxaC0xek00MCAyMGgxdjFoLTF6TTQxIDIwaDF2MWgtMXpNNDIgMjBoMXYxaC0xek00NCAyMGgxdjFoLTF6TTQ5IDIwaDF2MWgtMXpNNTIgMjBoMXYxaC0xek0xMyAyMWgxdjFoLTF6TTE0IDIxaDF2MWgtMXpNMTUgMjFoMXYxaC0xek0xNyAyMWgxdjFoLTF6TTIxIDIxaDF2MWgtMXpNMjIgMjFoMXYxaC0xek0yMyAyMWgxdjFoLTF6TTI2IDIxaDF2MWgtMXpNMjcgMjFoMXYxaC0xek0yOSAyMWgxdjFoLTF6TTMxIDIxaDF2MWgtMXpNMzIgMjFoMXYxaC0xek0zNCAyMWgxdjFoLTF6TTM2IDIxaDF2MWgtMXpNMzcgMjFoMXYxaC0xek0zOSAyMWgxdjFoLTF6TTQwIDIxaDF2MWgtMXpNNDEgMjFoMXYxaC0xek00NiAyMWgxdjFoLTF6TTQ3IDIxaDF2MWgtMXpNNTEgMjFoMXYxaC0xek01MiAyMWgxdjFoLTF6TTUgMjJoMXYxaC0xek02IDIyaDF2MWgtMXpNOCAyMmgxdjFoLTF6TTkgMjJoMXYxaC0xek0xMCAyMmgxdjFoLTF6TTEzIDIyaDF2MWgtMXpNMTkgMjJoMXYxaC0xek0yMSAyMmgxdjFoLTF6TTIzIDIyaDF2MWgtMXpNMjQgMjJoMXYxaC0xek0yNiAyMmgxdjFoLTF6TTI3IDIyaDF2MWgtMXpNMjggMjJoMXYxaC0xek0zMCAyMmgxdjFoLTF6TTMxIDIyaDF2MWgtMXpNMzIgMjJoMXYxaC0xek0zNSAyMmgxdjFoLTF6TTM2IDIyaDF2MWgtMXpNMzggMjJoMXYxaC0xek0zOSAyMmgxdjFoLTF6TTQwIDIyaDF2MWgtMXpNNDIgMjJoMXYxaC0xek00NCAyMmgxdjFoLTF6TTQ3IDIyaDF2MWgtMXpNNDggMjJoMXYxaC0xek00OSAyMmgxdjFoLTF6TTUwIDIyaDF2MWgtMXpNNTIgMjJoMXYxaC0xek00IDIzaDF2MWgtMXpNNSAyM2gxdjFoLTF6TTYgMjNoMXYxaC0xek03IDIzaDF2MWgtMXpNOSAyM2gxdjFoLTF6TTExIDIzaDF2MWgtMXpNMTIgMjNoMXYxaC0xek0xNCAyM2gxdjFoLTF6TTE4IDIzaDF2MWgtMXpNMjIgMjNoMXYxaC0xek0yNSAyM2gxdjFoLTF6TTI3IDIzaDF2MWgtMXpNMzAgMjNoMXYxaC0xek0zMyAyM2gxdjFoLTF6TTM1IDIzaDF2MWgtMXpNMzYgMjNoMXYxaC0xek0zOSAyM2gxdjFoLTF6TTQzIDIzaDF2MWgtMXpNNDQgMjNoMXYxaC0xek00NiAyM2gxdjFoLTF6TTQ3IDIzaDF2MWgtMXpNNDggMjNoMXYxaC0xek01MiAyM2gxdjFoLTF6TTQgMjRoMXYxaC0xek02IDI0aDF2MWgtMXpNOCAyNGgxdjFoLTF6TTEwIDI0aDF2MWgtMXpNMTUgMjRoMXYxaC0xek0xNyAyNGgxdjFoLTF6TTE4IDI0aDF2MWgtMXpNMjEgMjRoMXYxaC0xek0yMyAyNGgxdjFoLTF6TTI0IDI0aDF2MWgtMXpNMjYgMjRoMXYxaC0xek0yNyAyNGgxdjFoLTF6TTI4IDI0aDF2MWgtMXpNMzAgMjRoMXYxaC0xek0zNyAyNGgxdjFoLTF6TTQwIDI0aDF2MWgtMXpNNDEgMjRoMXYxaC0xek00NCAyNGgxdjFoLTF6TTQ2IDI0aDF2MWgtMXpNNTAgMjRoMXYxaC0xek01MSAyNGgxdjFoLTF6TTQgMjVoMXYxaC0xek01IDI1aDF2MWgtMXpNNyAyNWgxdjFoLTF6TTEzIDI1aDF2MWgtMXpNMjAgMjVoMXYxaC0xek0yMiAyNWgxdjFoLTF6TTI0IDI1aDF2MWgtMXpNMzAgMjVoMXYxaC0xek0zMiAyNWgxdjFoLTF6TTMzIDI1aDF2MWgtMXpNMzQgMjVoMXYxaC0xek0zNSAyNWgxdjFoLTF6TTM2IDI1aDF2MWgtMXpNMzggMjVoMXYxaC0xek0zOSAyNWgxdjFoLTF6TTQwIDI1aDF2MWgtMXpNNDIgMjVoMXYxaC0xek00NCAyNWgxdjFoLTF6TTQ2IDI1aDF2MWgtMXpNNDggMjVoMXYxaC0xek01MCAyNWgxdjFoLTF6TTUxIDI1aDF2MWgtMXpNNSAyNmgxdjFoLTF6TTYgMjZoMXYxaC0xek03IDI2aDF2MWgtMXpNOCAyNmgxdjFoLTF6TTkgMjZoMXYxaC0xek0xMCAyNmgxdjFoLTF6TTExIDI2aDF2MWgtMXpNMTIgMjZoMXYxaC0xek0xMyAyNmgxdjFoLTF6TTE0IDI2aDF2MWgtMXpNMTcgMjZoMXYxaC0xek0xOCAyNmgxdjFoLTF6TTE5IDI2aDF2MWgtMXpNMjUgMjZoMXYxaC0xek0yNiAyNmgxdjFoLTF6TTI3IDI2aDF2MWgtMXpNMjggMjZoMXYxaC0xek0yOSAyNmgxdjFoLTF6TTMwIDI2aDF2MWgtMXpNMzUgMjZoMXYxaC0xek0zOCAyNmgxdjFoLTF6TTM5IDI2aDF2MWgtMXpNNDAgMjZoMXYxaC0xek00MSAyNmgxdjFoLTF6TTQyIDI2aDF2MWgtMXpNNDMgMjZoMXYxaC0xek00NCAyNmgxdjFoLTF6TTQ1IDI2aDF2MWgtMXpNNDYgMjZoMXYxaC0xek00NyAyNmgxdjFoLTF6TTQ4IDI2aDF2MWgtMXpNNDkgMjZoMXYxaC0xek01MCAyNmgxdjFoLTF6TTUyIDI2aDF2MWgtMXpNNCAyN2gxdjFoLTF6TTUgMjdoMXYxaC0xek02IDI3aDF2MWgtMXpNOCAyN2gxdjFoLTF6TTEyIDI3aDF2MWgtMXpNMTMgMjdoMXYxaC0xek0xNSAyN2gxdjFoLTF6TTE3IDI3aDF2MWgtMXpNMTggMjdoMXYxaC0xek0yMCAyN2gxdjFoLTF6TTIxIDI3aDF2MWgtMXpNMjQgMjdoMXYxaC0xek0yNSAyN2gxdjFoLTF6TTI2IDI3aDF2MWgtMXpNMzAgMjdoMXYxaC0xek0zMiAyN2gxdjFoLTF6TTMzIDI3aDF2MWgtMXpNMzQgMjdoMXYxaC0xek0zNiAyN2gxdjFoLTF6TTM5IDI3aDF2MWgtMXpNNDEgMjdoMXYxaC0xek00NCAyN2gxdjFoLTF6TTQ4IDI3aDF2MWgtMXpNNCAyOGgxdjFoLTF6TTUgMjhoMXYxaC0xek03IDI4aDF2MWgtMXpNOCAyOGgxdjFoLTF6TTEwIDI4aDF2MWgtMXpNMTIgMjhoMXYxaC0xek0xMyAyOGgxdjFoLTF6TTE2IDI4aDF2MWgtMXpNMTcgMjhoMXYxaC0xek0xOCAyOGgxdjFoLTF6TTE5IDI4aDF2MWgtMXpNMjAgMjhoMXYxaC0xek0yMSAyOGgxdjFoLTF6TTIyIDI4aDF2MWgtMXpNMjUgMjhoMXYxaC0xek0yNiAyOGgxdjFoLTF6TTI4IDI4aDF2MWgtMXpNMzAgMjhoMXYxaC0xek0zMiAyOGgxdjFoLTF6TTM2IDI4aDF2MWgtMXpNMzcgMjhoMXYxaC0xek0zOCAyOGgxdjFoLTF6TTM5IDI4aDF2MWgtMXpNNDAgMjhoMXYxaC0xek00MiAyOGgxdjFoLTF6TTQzIDI4aDF2MWgtMXpNNDQgMjhoMXYxaC0xek00NiAyOGgxdjFoLTF6TTQ4IDI4aDF2MWgtMXpNNTEgMjhoMXYxaC0xek01MiAyOGgxdjFoLTF6TTggMjloMXYxaC0xek0xMiAyOWgxdjFoLTF6TTE2IDI5aDF2MWgtMXpNMTcgMjloMXYxaC0xek0yMiAyOWgxdjFoLTF6TTI2IDI5aDF2MWgtMXpNMzAgMjloMXYxaC0xek0zMiAyOWgxdjFoLTF6TTM0IDI5aDF2MWgtMXpNMzUgMjloMXYxaC0xek0zOSAyOWgxdjFoLTF6TTQwIDI5aDF2MWgtMXpNNDQgMjloMXYxaC0xek00OCAyOWgxdjFoLTF6TTQ5IDI5aDF2MWgtMXpNNTEgMjloMXYxaC0xek00IDMwaDF2MWgtMXpNNiAzMGgxdjFoLTF6TTcgMzBoMXYxaC0xek04IDMwaDF2MWgtMXpNOSAzMGgxdjFoLTF6TTEwIDMwaDF2MWgtMXpNMTEgMzBoMXYxaC0xek0xMiAzMGgxdjFoLTF6TTEzIDMwaDF2MWgtMXpNMTQgMzBoMXYxaC0xek0xNSAzMGgxdjFoLTF6TTE3IDMwaDF2MWgtMXpNMTkgMzBoMXYxaC0xek0yMSAzMGgxdjFoLTF6TTIyIDMwaDF2MWgtMXpNMjMgMzBoMXYxaC0xek0yNiAzMGgxdjFoLTF6TTI3IDMwaDF2MWgtMXpNMjggMzBoMXYxaC0xek0yOSAzMGgxdjFoLTF6TTMwIDMwaDF2MWgtMXpNMzYgMzBoMXYxaC0xek0zOCAzMGgxdjFoLTF6TTM5IDMwaDF2MWgtMXpNNDEgMzBoMXYxaC0xek00MiAzMGgxdjFoLTF6TTQ0IDMwaDF2MWgtMXpNNDUgMzBoMXYxaC0xek00NiAzMGgxdjFoLTF6TTQ3IDMwaDF2MWgtMXpNNDggMzBoMXYxaC0xek00OSAzMGgxdjFoLTF6TTUyIDMwaDF2MWgtMXpNNiAzMWgxdjFoLTF6TTEzIDMxaDF2MWgtMXpNMTYgMzFoMXYxaC0xek0xNyAzMWgxdjFoLTF6TTE4IDMxaDF2MWgtMXpNMjAgMzFoMXYxaC0xek0yNCAzMWgxdjFoLTF6TTI3IDMxaDF2MWgtMXpNMzQgMzFoMXYxaC0xek0zOCAzMWgxdjFoLTF6TTM5IDMxaDF2MWgtMXpNNDMgMzFoMXYxaC0xek00NCAzMWgxdjFoLTF6TTQ1IDMxaDF2MWgtMXpNNDggMzFoMXYxaC0xek01MCAzMWgxdjFoLTF6TTQgMzJoMXYxaC0xek01IDMyaDF2MWgtMXpNNyAzMmgxdjFoLTF6TTkgMzJoMXYxaC0xek0xMCAzMmgxdjFoLTF6TTExIDMyaDF2MWgtMXpNMTIgMzJoMXYxaC0xek0xMyAzMmgxdjFoLTF6TTE0IDMyaDF2MWgtMXpNMTUgMzJoMXYxaC0xek0xNiAzMmgxdjFoLTF6TTE3IDMyaDF2MWgtMXpNMTggMzJoMXYxaC0xek0xOSAzMmgxdjFoLTF6TTIwIDMyaDF2MWgtMXpNMjEgMzJoMXYxaC0xek0yMyAzMmgxdjFoLTF6TTI0IDMyaDF2MWgtMXpNMjcgMzJoMXYxaC0xek0zMSAzMmgxdjFoLTF6TTMzIDMyaDF2MWgtMXpNMzQgMzJoMXYxaC0xek0zNSAzMmgxdjFoLTF6TTM3IDMyaDF2MWgtMXpNMzggMzJoMXYxaC0xek00MCAzMmgxdjFoLTF6TTQxIDMyaDF2MWgtMXpNNDMgMzJoMXYxaC0xek00NSAzMmgxdjFoLTF6TTQ2IDMyaDF2MWgtMXpNNDcgMzJoMXYxaC0xek01MCAzMmgxdjFoLTF6TTUxIDMyaDF2MWgtMXpNNTIgMzJoMXYxaC0xek01IDMzaDF2MWgtMXpNNiAzM2gxdjFoLTF6TTcgMzNoMXYxaC0xek04IDMzaDF2MWgtMXpNOSAzM2gxdjFoLTF6TTExIDMzaDF2MWgtMXpNMTIgMzNoMXYxaC0xek0xNCAzM2gxdjFoLTF6TTE2IDMzaDF2MWgtMXpNMTkgMzNoMXYxaC0xek0yMSAzM2gxdjFoLTF6TTI2IDMzaDF2MWgtMXpNMjggMzNoMXYxaC0xek0yOSAzM2gxdjFoLTF6TTMwIDMzaDF2MWgtMXpNMzIgMzNoMXYxaC0xek0zMyAzM2gxdjFoLTF6TTM0IDMzaDF2MWgtMXpNMzcgMzNoMXYxaC0xek00NyAzM2gxdjFoLTF6TTUxIDMzaDF2MWgtMXpNNiAzNGgxdjFoLTF6TTcgMzRoMXYxaC0xek04IDM0aDF2MWgtMXpNMTAgMzRoMXYxaC0xek0xMSAzNGgxdjFoLTF6TTEyIDM0aDF2MWgtMXpNMTMgMzRoMXYxaC0xek0xNSAzNGgxdjFoLTF6TTE3IDM0aDF2MWgtMXpNMTggMzRoMXYxaC0xek0xOSAzNGgxdjFoLTF6TTIwIDM0aDF2MWgtMXpNMjQgMzRoMXYxaC0xek0yNiAzNGgxdjFoLTF6TTI3IDM0aDF2MWgtMXpNMzAgMzRoMXYxaC0xek0zMiAzNGgxdjFoLTF6TTMzIDM0aDF2MWgtMXpNMzQgMzRoMXYxaC0xek0zNiAzNGgxdjFoLTF6TTM3IDM0aDF2MWgtMXpNMzggMzRoMXYxaC0xek00MCAzNGgxdjFoLTF6TTQzIDM0aDF2MWgtMXpNNDUgMzRoMXYxaC0xek00NiAzNGgxdjFoLTF6TTUwIDM0aDF2MWgtMXpNNTEgMzRoMXYxaC0xek01MiAzNGgxdjFoLTF6TTUgMzVoMXYxaC0xek02IDM1aDF2MWgtMXpNNyAzNWgxdjFoLTF6TTkgMzVoMXYxaC0xek0xNCAzNWgxdjFoLTF6TTE3IDM1aDF2MWgtMXpNMTggMzVoMXYxaC0xek0xOSAzNWgxdjFoLTF6TTIwIDM1aDF2MWgtMXpNMjEgMzVoMXYxaC0xek0yNyAzNWgxdjFoLTF6TTI4IDM1aDF2MWgtMXpNMzAgMzVoMXYxaC0xek0zMSAzNWgxdjFoLTF6TTMyIDM1aDF2MWgtMXpNMzQgMzVoMXYxaC0xek0zNSAzNWgxdjFoLTF6TTM2IDM1aDF2MWgtMXpNNDAgMzVoMXYxaC0xek00MSAzNWgxdjFoLTF6TTQzIDM1aDF2MWgtMXpNNDUgMzVoMXYxaC0xek00NyAzNWgxdjFoLTF6TTQ4IDM1aDF2MWgtMXpNNDkgMzVoMXYxaC0xek01MiAzNWgxdjFoLTF6TTQgMzZoMXYxaC0xek02IDM2aDF2MWgtMXpNOCAzNmgxdjFoLTF6TTkgMzZoMXYxaC0xek0xMCAzNmgxdjFoLTF6TTEzIDM2aDF2MWgtMXpNMTUgMzZoMXYxaC0xek0xNyAzNmgxdjFoLTF6TTE4IDM2aDF2MWgtMXpNMjAgMzZoMXYxaC0xek0yMSAzNmgxdjFoLTF6TTIyIDM2aDF2MWgtMXpNMjQgMzZoMXYxaC0xek0yNSAzNmgxdjFoLTF6TTI2IDM2aDF2MWgtMXpNMjggMzZoMXYxaC0xek0zMSAzNmgxdjFoLTF6TTM0IDM2aDF2MWgtMXpNMzcgMzZoMXYxaC0xek0zOCAzNmgxdjFoLTF6TTM5IDM2aDF2MWgtMXpNNDAgMzZoMXYxaC0xek00MSAzNmgxdjFoLTF6TTQzIDM2aDF2MWgtMXpNNDQgMzZoMXYxaC0xek00NiAzNmgxdjFoLTF6TTQ3IDM2aDF2MWgtMXpNNDggMzZoMXYxaC0xek00OSAzNmgxdjFoLTF6TTQgMzdoMXYxaC0xek02IDM3aDF2MWgtMXpNOSAzN2gxdjFoLTF6TTEyIDM3aDF2MWgtMXpNMTUgMzdoMXYxaC0xek0xNiAzN2gxdjFoLTF6TTE4IDM3aDF2MWgtMXpNMjAgMzdoMXYxaC0xek0yMiAzN2gxdjFoLTF6TTI0IDM3aDF2MWgtMXpNMjYgMzdoMXYxaC0xek0yNyAzN2gxdjFoLTF6TTI4IDM3aDF2MWgtMXpNMjkgMzdoMXYxaC0xek0zMiAzN2gxdjFoLTF6TTM0IDM3aDF2MWgtMXpNMzcgMzdoMXYxaC0xek0zOCAzN2gxdjFoLTF6TTQxIDM3aDF2MWgtMXpNNDIgMzdoMXYxaC0xek00MyAzN2gxdjFoLTF6TTQ0IDM3aDF2MWgtMXpNNDYgMzdoMXYxaC0xek00OCAzN2gxdjFoLTF6TTUwIDM3aDF2MWgtMXpNNTIgMzdoMXYxaC0xek02IDM4aDF2MWgtMXpNNyAzOGgxdjFoLTF6TTggMzhoMXYxaC0xek05IDM4aDF2MWgtMXpNMTAgMzhoMXYxaC0xek0xMSAzOGgxdjFoLTF6TTEyIDM4aDF2MWgtMXpNMTMgMzhoMXYxaC0xek0xNyAzOGgxdjFoLTF6TTE4IDM4aDF2MWgtMXpNMTkgMzhoMXYxaC0xek0yMyAzOGgxdjFoLTF6TTI0IDM4aDF2MWgtMXpNMjUgMzhoMXYxaC0xek0yNiAzOGgxdjFoLTF6TTI4IDM4aDF2MWgtMXpNMzEgMzhoMXYxaC0xek0zMyAzOGgxdjFoLTF6TTM1IDM4aDF2MWgtMXpNMzcgMzhoMXYxaC0xek00MCAzOGgxdjFoLTF6TTQzIDM4aDF2MWgtMXpNNDYgMzhoMXYxaC0xek00OSAzOGgxdjFoLTF6TTUxIDM4aDF2MWgtMXpNNTIgMzhoMXYxaC0xek00IDM5aDF2MWgtMXpNNSAzOWgxdjFoLTF6TTggMzloMXYxaC0xek05IDM5aDF2MWgtMXpNMTIgMzloMXYxaC0xek0xMyAzOWgxdjFoLTF6TTE0IDM5aDF2MWgtMXpNMTUgMzloMXYxaC0xek0xNyAzOWgxdjFoLTF6TTI1IDM5aDF2MWgtMXpNMjggMzloMXYxaC0xek0yOSAzOWgxdjFoLTF6TTMwIDM5aDF2MWgtMXpNMzEgMzloMXYxaC0xek0zMyAzOWgxdjFoLTF6TTM0IDM5aDF2MWgtMXpNMzUgMzloMXYxaC0xek0zNiAzOWgxdjFoLTF6TTM5IDM5aDF2MWgtMXpNNDMgMzloMXYxaC0xek00NSAzOWgxdjFoLTF6TTUxIDM5aDF2MWgtMXpNNTIgMzloMXYxaC0xek01IDQwaDF2MWgtMXpNNyA0MGgxdjFoLTF6TTEwIDQwaDF2MWgtMXpNMTIgNDBoMXYxaC0xek0xNSA0MGgxdjFoLTF6TTE2IDQwaDF2MWgtMXpNMTcgNDBoMXYxaC0xek0yMCA0MGgxdjFoLTF6TTI1IDQwaDF2MWgtMXpNMjYgNDBoMXYxaC0xek0yNyA0MGgxdjFoLTF6TTI5IDQwaDF2MWgtMXpNMzAgNDBoMXYxaC0xek0zMiA0MGgxdjFoLTF6TTM1IDQwaDF2MWgtMXpNMzYgNDBoMXYxaC0xek0zNyA0MGgxdjFoLTF6TTM4IDQwaDF2MWgtMXpNMzkgNDBoMXYxaC0xek00MCA0MGgxdjFoLTF6TTQyIDQwaDF2MWgtMXpNNDMgNDBoMXYxaC0xek00NiA0MGgxdjFoLTF6TTQ3IDQwaDF2MWgtMXpNNTEgNDBoMXYxaC0xek01MiA0MGgxdjFoLTF6TTQgNDFoMXYxaC0xek01IDQxaDF2MWgtMXpNNiA0MWgxdjFoLTF6TTggNDFoMXYxaC0xek0xMSA0MWgxdjFoLTF6TTEyIDQxaDF2MWgtMXpNMTMgNDFoMXYxaC0xek0xNyA0MWgxdjFoLTF6TTE4IDQxaDF2MWgtMXpNMTkgNDFoMXYxaC0xek0yMSA0MWgxdjFoLTF6TTI3IDQxaDF2MWgtMXpNMjggNDFoMXYxaC0xek0zMCA0MWgxdjFoLTF6TTMyIDQxaDF2MWgtMXpNMzMgNDFoMXYxaC0xek0zNCA0MWgxdjFoLTF6TTM2IDQxaDF2MWgtMXpNNDYgNDFoMXYxaC0xek00NyA0MWgxdjFoLTF6TTUxIDQxaDF2MWgtMXpNNSA0MmgxdjFoLTF6TTkgNDJoMXYxaC0xek0xMCA0MmgxdjFoLTF6TTEyIDQyaDF2MWgtMXpNMTMgNDJoMXYxaC0xek0xNSA0MmgxdjFoLTF6TTE2IDQyaDF2MWgtMXpNMTcgNDJoMXYxaC0xek0xOCA0MmgxdjFoLTF6TTE5IDQyaDF2MWgtMXpNMjAgNDJoMXYxaC0xek0yMSA0MmgxdjFoLTF6TTI0IDQyaDF2MWgtMXpNMjcgNDJoMXYxaC0xek0zMSA0MmgxdjFoLTF6TTM4IDQyaDF2MWgtMXpNMzkgNDJoMXYxaC0xek00MCA0MmgxdjFoLTF6TTQxIDQyaDF2MWgtMXpNNDIgNDJoMXYxaC0xek00NCA0MmgxdjFoLTF6TTQ2IDQyaDF2MWgtMXpNNDcgNDJoMXYxaC0xek00OSA0MmgxdjFoLTF6TTUyIDQyaDF2MWgtMXpNNSA0M2gxdjFoLTF6TTYgNDNoMXYxaC0xek03IDQzaDF2MWgtMXpNMTIgNDNoMXYxaC0xek0xNSA0M2gxdjFoLTF6TTE3IDQzaDF2MWgtMXpNMTggNDNoMXYxaC0xek0yMCA0M2gxdjFoLTF6TTIxIDQzaDF2MWgtMXpNMjQgNDNoMXYxaC0xek0yOCA0M2gxdjFoLTF6TTMxIDQzaDF2MWgtMXpNMzMgNDNoMXYxaC0xek0zNSA0M2gxdjFoLTF6TTM4IDQzaDF2MWgtMXpNNDEgNDNoMXYxaC0xek00MiA0M2gxdjFoLTF6TTQzIDQzaDF2MWgtMXpNNDQgNDNoMXYxaC0xek00NSA0M2gxdjFoLTF6TTQ3IDQzaDF2MWgtMXpNNDggNDNoMXYxaC0xek01MCA0M2gxdjFoLTF6TTUxIDQzaDF2MWgtMXpNNTIgNDNoMXYxaC0xek00IDQ0aDF2MWgtMXpNNSA0NGgxdjFoLTF6TTYgNDRoMXYxaC0xek0xMCA0NGgxdjFoLTF6TTEyIDQ0aDF2MWgtMXpNMTMgNDRoMXYxaC0xek0xNiA0NGgxdjFoLTF6TTE3IDQ0aDF2MWgtMXpNMTggNDRoMXYxaC0xek0yMSA0NGgxdjFoLTF6TTIzIDQ0aDF2MWgtMXpNMjQgNDRoMXYxaC0xek0yNiA0NGgxdjFoLTF6TTI3IDQ0aDF2MWgtMXpNMjggNDRoMXYxaC0xek0yOSA0NGgxdjFoLTF6TTMwIDQ0aDF2MWgtMXpNMzEgNDRoMXYxaC0xek0zMyA0NGgxdjFoLTF6TTM0IDQ0aDF2MWgtMXpNMzcgNDRoMXYxaC0xek0zOCA0NGgxdjFoLTF6TTQwIDQ0aDF2MWgtMXpNNDEgNDRoMXYxaC0xek00MyA0NGgxdjFoLTF6TTQ0IDQ0aDF2MWgtMXpNNDUgNDRoMXYxaC0xek00NiA0NGgxdjFoLTF6TTQ3IDQ0aDF2MWgtMXpNNDggNDRoMXYxaC0xek01MCA0NGgxdjFoLTF6TTUxIDQ0aDF2MWgtMXpNNTIgNDRoMXYxaC0xek0xMiA0NWgxdjFoLTF6TTEzIDQ1aDF2MWgtMXpNMTYgNDVoMXYxaC0xek0xOCA0NWgxdjFoLTF6TTE5IDQ1aDF2MWgtMXpNMjEgNDVoMXYxaC0xek0yNSA0NWgxdjFoLTF6TTI2IDQ1aDF2MWgtMXpNMzAgNDVoMXYxaC0xek0zMiA0NWgxdjFoLTF6TTM0IDQ1aDF2MWgtMXpNMzUgNDVoMXYxaC0xek00MCA0NWgxdjFoLTF6TTQzIDQ1aDF2MWgtMXpNNDQgNDVoMXYxaC0xek00OCA0NWgxdjFoLTF6TTUxIDQ1aDF2MWgtMXpNNCA0NmgxdjFoLTF6TTUgNDZoMXYxaC0xek02IDQ2aDF2MWgtMXpNNyA0NmgxdjFoLTF6TTggNDZoMXYxaC0xek05IDQ2aDF2MWgtMXpNMTAgNDZoMXYxaC0xek0xNSA0NmgxdjFoLTF6TTE2IDQ2aDF2MWgtMXpNMjIgNDZoMXYxaC0xek0yMyA0NmgxdjFoLTF6TTI0IDQ2aDF2MWgtMXpNMjYgNDZoMXYxaC0xek0yOCA0NmgxdjFoLTF6TTMwIDQ2aDF2MWgtMXpNMzEgNDZoMXYxaC0xek0zMiA0NmgxdjFoLTF6TTM3IDQ2aDF2MWgtMXpNNDAgNDZoMXYxaC0xek00MyA0NmgxdjFoLTF6TTQ0IDQ2aDF2MWgtMXpNNDYgNDZoMXYxaC0xek00OCA0NmgxdjFoLTF6TTQ5IDQ2aDF2MWgtMXpNNTAgNDZoMXYxaC0xek01MSA0NmgxdjFoLTF6TTUyIDQ2aDF2MWgtMXpNNCA0N2gxdjFoLTF6TTEwIDQ3aDF2MWgtMXpNMTQgNDdoMXYxaC0xek0xNSA0N2gxdjFoLTF6TTE5IDQ3aDF2MWgtMXpNMjIgNDdoMXYxaC0xek0yNiA0N2gxdjFoLTF6TTMwIDQ3aDF2MWgtMXpNMzEgNDdoMXYxaC0xek0zMiA0N2gxdjFoLTF6TTM0IDQ3aDF2MWgtMXpNMzUgNDdoMXYxaC0xek0zNiA0N2gxdjFoLTF6TTM5IDQ3aDF2MWgtMXpNNDIgNDdoMXYxaC0xek00NCA0N2gxdjFoLTF6TTQ4IDQ3aDF2MWgtMXpNNTEgNDdoMXYxaC0xek00IDQ4aDF2MWgtMXpNNiA0OGgxdjFoLTF6TTcgNDhoMXYxaC0xek04IDQ4aDF2MWgtMXpNMTAgNDhoMXYxaC0xek0xNCA0OGgxdjFoLTF6TTE1IDQ4aDF2MWgtMXpNMTYgNDhoMXYxaC0xek0xOCA0OGgxdjFoLTF6TTE5IDQ4aDF2MWgtMXpNMjIgNDhoMXYxaC0xek0yNSA0OGgxdjFoLTF6TTI2IDQ4aDF2MWgtMXpNMjcgNDhoMXYxaC0xek0yOCA0OGgxdjFoLTF6TTI5IDQ4aDF2MWgtMXpNMzAgNDhoMXYxaC0xek0zMyA0OGgxdjFoLTF6TTM0IDQ4aDF2MWgtMXpNMzcgNDhoMXYxaC0xek0zOCA0OGgxdjFoLTF6TTQwIDQ4aDF2MWgtMXpNNDMgNDhoMXYxaC0xek00NCA0OGgxdjFoLTF6TTQ1IDQ4aDF2MWgtMXpNNDYgNDhoMXYxaC0xek00NyA0OGgxdjFoLTF6TTQ4IDQ4aDF2MWgtMXpNNTAgNDhoMXYxaC0xek01MiA0OGgxdjFoLTF6TTQgNDloMXYxaC0xek02IDQ5aDF2MWgtMXpNNyA0OWgxdjFoLTF6TTggNDloMXYxaC0xek0xMCA0OWgxdjFoLTF6TTEzIDQ5aDF2MWgtMXpNMTQgNDloMXYxaC0xek0xNSA0OWgxdjFoLTF6TTE3IDQ5aDF2MWgtMXpNMTggNDloMXYxaC0xek0yMCA0OWgxdjFoLTF6TTIzIDQ5aDF2MWgtMXpNMjQgNDloMXYxaC0xek0yNSA0OWgxdjFoLTF6TTMxIDQ5aDF2MWgtMXpNMzMgNDloMXYxaC0xek0zNCA0OWgxdjFoLTF6TTM1IDQ5aDF2MWgtMXpNMzYgNDloMXYxaC0xek0zNyA0OWgxdjFoLTF6TTM4IDQ5aDF2MWgtMXpNNDIgNDloMXYxaC0xek00MyA0OWgxdjFoLTF6TTQ1IDQ5aDF2MWgtMXpNNDYgNDloMXYxaC0xek00NyA0OWgxdjFoLTF6TTQ5IDQ5aDF2MWgtMXpNNTAgNDloMXYxaC0xek01MSA0OWgxdjFoLTF6TTUyIDQ5aDF2MWgtMXpNNCA1MGgxdjFoLTF6TTYgNTBoMXYxaC0xek03IDUwaDF2MWgtMXpNOCA1MGgxdjFoLTF6TTEwIDUwaDF2MWgtMXpNMTQgNTBoMXYxaC0xek0xNSA1MGgxdjFoLTF6TTE2IDUwaDF2MWgtMXpNMTcgNTBoMXYxaC0xek0xOCA1MGgxdjFoLTF6TTE5IDUwaDF2MWgtMXpNMjIgNTBoMXYxaC0xek0yNCA1MGgxdjFoLTF6TTI1IDUwaDF2MWgtMXpNMjggNTBoMXYxaC0xek0zMCA1MGgxdjFoLTF6TTMyIDUwaDF2MWgtMXpNMzMgNTBoMXYxaC0xek0zNCA1MGgxdjFoLTF6TTQwIDUwaDF2MWgtMXpNNDEgNTBoMXYxaC0xek00MiA1MGgxdjFoLTF6TTQzIDUwaDF2MWgtMXpNNDUgNTBoMXYxaC0xek00NiA1MGgxdjFoLTF6TTQ5IDUwaDF2MWgtMXpNNCA1MWgxdjFoLTF6TTEwIDUxaDF2MWgtMXpNMTMgNTFoMXYxaC0xek0xNCA1MWgxdjFoLTF6TTE1IDUxaDF2MWgtMXpNMTYgNTFoMXYxaC0xek0xNyA1MWgxdjFoLTF6TTMxIDUxaDF2MWgtMXpNMzIgNTFoMXYxaC0xek0zMyA1MWgxdjFoLTF6TTM0IDUxaDF2MWgtMXpNMzUgNTFoMXYxaC0xek0zNiA1MWgxdjFoLTF6TTM4IDUxaDF2MWgtMXpNMzkgNTFoMXYxaC0xek00MCA1MWgxdjFoLTF6TTQ2IDUxaDF2MWgtMXpNNDggNTFoMXYxaC0xek00OSA1MWgxdjFoLTF6TTUyIDUxaDF2MWgtMXpNNCA1MmgxdjFoLTF6TTUgNTJoMXYxaC0xek02IDUyaDF2MWgtMXpNNyA1MmgxdjFoLTF6TTggNTJoMXYxaC0xek05IDUyaDF2MWgtMXpNMTAgNTJoMXYxaC0xek0xMiA1MmgxdjFoLTF6TTE0IDUyaDF2MWgtMXpNMTYgNTJoMXYxaC0xek0xOCA1MmgxdjFoLTF6TTIxIDUyaDF2MWgtMXpNMjIgNTJoMXYxaC0xek0yNCA1MmgxdjFoLTF6TTI2IDUyaDF2MWgtMXpNMjcgNTJoMXYxaC0xek0yOCA1MmgxdjFoLTF6TTMxIDUyaDF2MWgtMXpNMzIgNTJoMXYxaC0xek0zNCA1MmgxdjFoLTF6TTM1IDUyaDF2MWgtMXpNMzYgNTJoMXYxaC0xek0zOCA1MmgxdjFoLTF6TTQwIDUyaDF2MWgtMXpNNDIgNTJoMXYxaC0xek00MyA1MmgxdjFoLTF6TTQ0IDUyaDF2MWgtMXpNNDcgNTJoMXYxaC0xek00OCA1MmgxdjFoLTF6TTQ5IDUyaDF2MWgtMXpNNTAgNTJoMXYxaC0xek01MiA1MmgxdjFoLTF6Ii8+PC9zdmc+" alt="QR Code Pix do Patas Solidárias" width="220" height="220" loading="lazy">
+            <figcaption>Aponte a câmera do app do seu banco</figcaption>
+          </figure>
+          <div class="pix-codigo">
+            <p class="rotulo" id="rotulo-pix">Pix copia e cola</p>
+            <code id="codigo-pix" tabindex="0" aria-labelledby="rotulo-pix">00020101021126580014br.gov.bcb.pix01360b05a649-2554-4902-9a87-26e033c097285204000053039865802BR5921ARTHUR DOS S SALVADOR6009GUARAPARI62070503***6304BA6E</code>
+            <button id="copiar" class="botao grande" type="button">COPIAR CÓDIGO PIX</button>
+            <p id="retorno" role="status" aria-live="polite"></p>
+            <p class="nota">Antes de confirmar, seu banco deve mostrar o recebedor <strong>ARTHUR DOS S SALVADOR</strong> (Guarapari). Se aparecer outro nome, não conclua o pagamento.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="transparencia" class="faixa">
+    <div class="caixa revelar">
+      <h2>Transparência</h2>
+      <p class="intro">Veja como os recursos são distribuídos antes de fazer qualquer contribuição.</p>
+      <div class="divisao" role="img" aria-label="50% para proteção animal e 50% para remuneração e administração do projeto">
+        <div class="protecao">50%</div><div class="adm">50%</div>
+      </div>
+      <div class="legendas">
+        <div><h3>Proteção animal</h3><p>50% destinados às ações de proteção animal. Essa parcela é utilizada para apoiar instituições e protetores independentes.</p></div>
+        <div><h3>Remuneração e administração</h3><p>50% destinados à remuneração e administração do projeto.</p></div>
+      </div>
+      <p class="destaque">Os registros das contribuições e despesas realizadas são publicados na área de prestação de contas.</p>
+    </div>
+  </section>
+
+  <section id="prestacao">
+    <div class="caixa">
+      <h2 class="revelar">Prestação de contas</h2>
+      <p class="intro revelar">Os números abaixo começam em zero e mudam somente quando houver registros reais. <span id="atualizado"></span></p>
+      <div class="totais revelar">
+        <div><span>Valores arrecadados</span><strong id="t-arrecadado">R$&nbsp;0,00</strong></div>
+        <div><span>Reservado à proteção animal (50%)</span><strong id="t-reservado">R$&nbsp;0,00</strong></div>
+        <div><span>Destinado às instituições</span><strong id="t-destinado">R$&nbsp;0,00</strong></div>
+      </div>
+      <div class="registros">
+        <article class="revelar"><h3>Contribuições recebidas</h3><ul id="l-contribuicoes"><li class="vazio">Nenhuma contribuição registrada até o momento.</li></ul></article>
+        <article class="revelar"><h3>Comprovantes de transferências</h3><ul id="l-transferencias"><li class="vazio">Nenhum comprovante publicado até o momento.</li></ul></article>
+        <article class="revelar"><h3>Notas fiscais</h3><ul id="l-notas"><li class="vazio">Nenhuma nota fiscal publicada até o momento.</li></ul></article>
+        <article class="revelar"><h3>Histórico das ações</h3><ul id="l-acoes"><li class="vazio">Nenhuma ação registrada até o momento.</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="chamada">
+    <div class="caixa duas revelar">
+      <div class="arte pequena"><svg viewBox="0 0 200 240" role="img" aria-label="Ilustração de um gato" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0 0) scale(1)">
+<path d="M46 232c-6-56 14-98 49-98s58 42 52 98z" fill="#f7f1df"/>
+<path d="M140 224c44 6 54-36 30-52" fill="none" stroke="#f7f1df" stroke-width="12" stroke-linecap="round"/>
+<path d="M50 74L48 22l36 26q11-3 22 0l36-26-2 52q10 14 8 32c-4 30-28 44-53 44s-49-14-53-44q-2-18 8-32z" fill="#f7f1df"/>
+<path d="M56 36l3 24 15-11zm78 0l-3 24-15-11z" fill="#d4af37"/>
+<ellipse cx="74" cy="93" rx="8" ry="11" fill="#d4af37"/><ellipse cx="116" cy="93" rx="8" ry="11" fill="#d4af37"/>
+<ellipse cx="74" cy="93" rx="2.6" ry="9" fill="#0b0a08"/><ellipse cx="116" cy="93" rx="2.6" ry="9" fill="#0b0a08"/>
+<path d="M89 111h12l-6 7z" fill="#9c7c22"/><path d="M95 118q-5 10-13 5m13-5q5 10 13 5" fill="none" stroke="#3a3426" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M64 112l-34-5m34 14l-32 6m94-15l34-5m-34 14l32 6" stroke="#a89f88" stroke-width="2" stroke-linecap="round"/>
+<path d="M76 232v-34m38 34v-34" stroke="#c9c0a6" stroke-width="3" stroke-linecap="round"/></g></svg></div>
+      <div><h2>Toda vida merece cuidado.</h2><a class="botao" href="#doar">QUERO AJUDAR</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="caixa">
+    <p class="marca"><svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="12" cy="16.5" rx="5.5" ry="4.5"/><ellipse cx="4.5" cy="11" rx="2.4" ry="3"/><ellipse cx="9" cy="6" rx="2.4" ry="3"/><ellipse cx="15" cy="6" rx="2.4" ry="3"/><ellipse cx="19.5" cy="11" rx="2.4" ry="3"/></g></svg><span>Patas Solidárias</span></p>
+    <p class="lema">"Toda vida merece cuidado."</p>
+    <p id="instagram">Instagram do projeto: em breve</p>
+    <p class="nota">Imagens geradas por inteligência artificial são ilustrativas.</p>
+  </div>
+</footer>
+
+<!-- ===== EDITE AQUI: Instagram e prestação de contas ===== -->
+<script>
+/*
+  PRESTAÇÃO DE CONTAS: este é o único arquivo que você precisa editar.
+  Registre apenas dados REAIS. Os totais do site são somados automaticamente.
+  Datas no formato "AAAA-MM-DD". Valores em reais com ponto: 35.50
+  Comprovantes e notas: crie uma pasta "comprovantes" ao lado deste arquivo.
+  ATENÇÃO: antes de publicar um arquivo, cubra CPF, dados bancários,
+  endereço e outros dados pessoais.
+
+  Exemplos de formato (são só modelos, ficam dentro do comentário):
+    contribuicoes:  { data: "AAAA-MM-DD", valor: 0.00, descricao: "Contribuição via Pix" },
+    transferencias: { data: "AAAA-MM-DD", valor: 0.00, destino: "Nome da instituição", arquivo: "comprovantes/arquivo.pdf" },
+    notas:          { data: "AAAA-MM-DD", valor: 0.00, descricao: "O que foi comprado", arquivo: "comprovantes/nota.pdf" },
+    acoes:          { data: "AAAA-MM-DD", descricao: "O que foi feito" },
+*/
+window.PATAS = {
+  instagram: "",     // somente o usuário, sem @
+  atualizadoEm: "",  // "AAAA-MM-DD"
+  contribuicoes: [],
+  transferencias: [],
+  notas: [],
+  acoes: []
+};
+</script>
+<script>
+(function () {
+  "use strict";
+  document.documentElement.classList.add("js");
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ----- Menu no celular ----- */
+  var botaoMenu = document.querySelector(".menu-btn");
+  var menu = $("menu");
+  function abrirMenu(abrir) {
+    menu.classList.toggle("aberto", abrir);
+    botaoMenu.setAttribute("aria-expanded", String(abrir));
+  }
+  botaoMenu.addEventListener("click", function () { abrirMenu(!menu.classList.contains("aberto")); });
+  menu.addEventListener("click", function (e) { if (e.target.tagName === "A") abrirMenu(false); });
+
+  /* ----- Copiar código Pix ----- */
+  var codigo = $("codigo-pix");
+  function copiaAlternativa(texto) {
+    var campo = document.createElement("textarea");
+    campo.value = texto;
+    campo.setAttribute("readonly", "");
+    campo.style.cssText = "position:fixed;opacity:0;top:0;left:0";
+    document.body.appendChild(campo);
+    campo.select();
+    campo.setSelectionRange(0, texto.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    campo.remove();
+    return ok;
+  }
+  function avisar(ok) {
+    if (ok) { $("retorno").textContent = "Código Pix copiado com sucesso!"; return; }
+    var faixa = document.createRange();
+    faixa.selectNodeContents(codigo);
+    getSelection().removeAllRanges();
+    getSelection().addRange(faixa);
+    $("retorno").textContent = "Não foi possível copiar. O código está selecionado: copie manualmente.";
+  }
+  $("copiar").addEventListener("click", function () {
+    var texto = codigo.textContent.trim();
+    $("retorno").textContent = "";
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(texto).then(
+        function () { avisar(true); },
+        function () { avisar(copiaAlternativa(texto)); }
+      );
+    } else {
+      avisar(copiaAlternativa(texto));
+    }
+  });
+
+  /* ----- Prestação de contas ----- */
+  var dados = window.PATAS || {};
+  var moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+  var dataBR = function (d) { return String(d).split("-").reverse().join("/"); };
+  var centavos = function (lista) {
+    return (lista || []).reduce(function (s, i) { return s + Math.round((Number(i.valor) || 0) * 100); }, 0);
+  };
+  var arrecadado = centavos(dados.contribuicoes);
+  $("t-arrecadado").textContent = moeda.format(arrecadado / 100);
+  $("t-reservado").textContent = moeda.format(Math.round(arrecadado / 2) / 100);
+  $("t-destinado").textContent = moeda.format(centavos(dados.transferencias) / 100);
+
+  function listar(id, itens) {
+    if (!itens || !itens.length) return;  /* mantém o aviso de lista vazia */
+    var ul = $(id);
+    ul.textContent = "";
+    itens.slice().sort(function (a, b) { return String(b.data).localeCompare(String(a.data)); }).forEach(function (item) {
+      var li = document.createElement("li");
+      var partes = [dataBR(item.data), item.destino || item.descricao];
+      if (item.valor != null) partes.push(moeda.format(item.valor));
+      li.textContent = partes.filter(Boolean).join(" · ");
+      if (item.arquivo) {
+        var a = document.createElement("a");
+        a.href = item.arquivo; a.target = "_blank"; a.rel = "noopener"; a.textContent = "ver documento";
+        li.append(" · ", a);
+      }
+      ul.appendChild(li);
+    });
+  }
+  listar("l-contribuicoes", dados.contribuicoes);
+  listar("l-transferencias", dados.transferencias);
+  listar("l-notas", dados.notas);
+  listar("l-acoes", dados.acoes);
+  if (dados.atualizadoEm) $("atualizado").textContent = "Última atualização: " + dataBR(dados.atualizadoEm) + ".";
+
+  if (dados.instagram) {
+    var link = document.createElement("a");
+    link.href = "https://www.instagram.com/" + encodeURIComponent(dados.instagram) + "/";
+    link.target = "_blank"; link.rel = "noopener";
+    link.textContent = "@" + dados.instagram;
+    $("instagram").textContent = "Instagram do projeto: ";
+    $("instagram").appendChild(link);
+  }
+
+  /* ----- Animações ao rolar ----- */
+  var itens = document.querySelectorAll(".revelar");
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("visivel"); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    itens.forEach(function (i) { obs.observe(i); });
+  } else {
+    itens.forEach(function (i) { i.classList.add("visivel"); });
+  }
+})();
+</script>
+</body>
+</html>
